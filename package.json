@@ -1,0 +1,13 @@
+{
+  "name": "injections",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "node index.js --watch"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

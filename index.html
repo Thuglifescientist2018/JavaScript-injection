@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SQL Injection Test Page</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #232526 0%, #414345 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: rgba(34, 40, 49, 0.95);
+            padding: 40px 32px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 18px;
+            font-size: 2rem;
+            letter-spacing: 1px;
+            color: #00adb5;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            background: #393e46;
+            color: #fff;
+            outline: none;
+            transition: background 0.2s;
+        }
+        input[type="text"]:focus {
+            background: #222831;
+        }
+        button {
+            padding: 12px 32px;
+            background: #00adb5;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #008891;
+        }
+        .note {
+            margin-top: 24px;
+            font-size: 0.95rem;
+            color: #eeeeee;
+            opacity: 0.8;
+        }
+        .output {
+            margin-top: 18px;
+            padding: 12px;
+            background: #222831;
+            border-radius: 8px;
+            font-size: 1rem;
+            color: #00adb5;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SQL Injection Test</h1>
+        <form id="testForm">
+            <label for="userInput">Enter your query input:</label>
+            <input type="text" id="userInput" name="userInput" autocomplete="off" placeholder="Type something...">
+            <button type="submit">Test</button>
+        </form>
+        <div id="output" class="output"></div>
+        <div class="note">
+            <strong>Note:</strong> This page is for educational testing of SQL injection vulnerabilities. Do not use real credentials.
+        </div>
+    </div>
+    <script>
+       document.getElementById('testForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const input = document.getElementById("userInput");
+    console.log({ input: input.value });
+
+    try {
+        const res = await fetch('http://localhost:3000/text', {
+            method: 'POST', // ✅ move method here
+            headers: {
+                'Content-Type': 'application/json' // ✅ correct header casing
+            },
+            body: JSON.stringify({ text: input.value })
+        });
+
+        const data = await res.json();
+        console.log("Server response:", data);
+    } catch (err) {
+        console.error("Fetch error:", err);
+    }
+});
+
+    </script>
+</body>
+</html>
