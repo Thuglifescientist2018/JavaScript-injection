@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Damak Ko Developer — Sign In</title>
+    <meta name="description" content="Sign in to Damak Ko Developer">
+    <style>
+        :root{
+            --bg1: #0f172a;
+            --bg2: #0b1220;
+            --card: rgba(255,255,255,0.06);
+            --accent: #7c3aed; /* violet */
+            --accent-2: #06b6d4; /* teal */
+            --glass: rgba(255,255,255,0.04);
+            --text: #e6eef8;
+            --muted: #9fb0c8;
+            --success: #10b981;
+        }
+
+        html,body{
+            height:100%;
+            margin:0;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            background: linear-gradient(135deg,var(--bg1),var(--bg2));
+            color:var(--text);
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        .wrap{
+            min-height:100%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:48px 20px;
+        }
+
+        .card{
+            width:100%;
+            max-width:420px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-radius:14px;
+            box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+            padding:28px;
+            border:1px solid rgba(255,255,255,0.04);
+            backdrop-filter: blur(6px) saturate(120%);
+        }
+
+        .brand{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            margin-bottom:12px;
+        }
+
+        .logo{
+            width:48px;
+            height:48px;
+            border-radius:10px;
+            background:linear-gradient(135deg,var(--accent),var(--accent-2));
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            font-weight:700;
+            color:white;
+            box-shadow: 0 6px 18px rgba(124,58,237,0.22);
+        }
+
+        h1{font-size:20px;margin:0;color:var(--text)}
+        p.lead{margin:6px 0 18px;color:var(--muted);font-size:13px}
+
+        form{display:flex;flex-direction:column;gap:12px}
+
+        .field{position:relative;}
+
+        label{
+            display:block;font-size:12px;color:var(--muted);margin-bottom:6px
+        }
+
+        input[type="text"],input[type="password"]{
+            width:100%;
+            padding:12px 44px 12px 12px;
+            border-radius:10px;
+            border:1px solid rgba(255,255,255,0.04);
+            background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+            color:var(--text);
+            outline:none;
+            transition:box-shadow .18s, transform .06s;
+            font-size:14px;
+        }
+
+        input:focus{
+            box-shadow:0 6px 20px rgba(7,11,27,0.6);
+            transform:translateY(-1px);
+            border-color: rgba(124,58,237,0.9);
+        }
+
+        .show-toggle{
+            position:absolute;right:8px;top:34px;height:28px;width:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:transparent;border:none;color:var(--muted);cursor:pointer
+        }
+
+        .actions{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+
+        .remember{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+
+        .btn{
+            background:linear-gradient(90deg,var(--accent),var(--accent-2));
+            color:white;padding:10px 14px;border-radius:10px;border:none;font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgba(7,11,27,0.45);transition:transform .12s; font-size:14px
+        }
+
+        .btn:active{transform:translateY(1px)}
+
+        .muted-link{color:var(--muted);font-size:13px;text-decoration:none}
+
+        .foot{margin-top:14px;text-align:center;color:var(--muted);font-size:13px}
+
+        .msg{display:none;padding:10px;border-radius:10px;background:rgba(16,185,129,0.12);color:var(--success);font-weight:600;margin-top:8px}
+
+        @media (max-width:460px){
+            .card{padding:20px;border-radius:12px}
+            .logo{width:42px;height:42px}
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <main class="card" role="main" aria-labelledby="signin-heading">
+            <div class="brand">
+                <div class="logo" aria-hidden="true">DK</div>
+                <div>
+                    <h1 id="signin-heading">Damak Ko Developer</h1>
+                    <p class="lead">Sign in to your developer dashboard</p>
+                </div>
+            </div>
+
+            <form id="signin-form" novalidate>
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" placeholder="your.username" required autocomplete="username" />
+                </div>
+
+                <div class="field">
+                    <label for="password">Password (optional)</label>
+                    <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" />
+                    <button type="button" class="show-toggle" id="togglePassword" aria-label="Show password" title="Show password">
+                        <svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        <svg id="eyeClosed" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.06 10.06 0 0 1 12 20c-7 0-11-8-11-8a20.25 20.25 0 0 1 5.06-6.94"></path><path d="M1 1l22 22"></path></svg>
+                    </button>
+                </div>
+
+                <div class="actions">
+                    <label class="remember"><input type="checkbox" id="remember" /> Remember me</label>
+                    <a class="muted-link" href="#">Forgot?</a>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+                    <button type="button" class="btn" onclick="handleSignIn()">Sign In</button>
+                    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+                </div>
+            </form>
+
+            <p class="foot">New to Damak Ko Developer? <a class="muted-link" href="/">Create account</a></p>
+        </main>
+    </div>
+
+    <script>
+        // Show/hide password toggle
+        (function(){
+            const password = document.getElementById('password');
+            const toggle = document.getElementById('togglePassword');
+            const eyeOpen = document.getElementById('eyeOpen');
+            const eyeClosed = document.getElementById('eyeClosed');
+
+            toggle.addEventListener('click', function(){
+                const isHidden = password.type === 'password';
+                password.type = isHidden ? 'text' : 'password';
+                toggle.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+                eyeOpen.style.display = isHidden ? 'none' : 'inline';
+                eyeClosed.style.display = isHidden ? 'inline' : 'none';
+            });
+        })();
+
+        // Button-based sign-in
+        async function handleSignIn() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value; // optional now
+
+            if (!username) {
+                showTemporaryMessage('Please enter your username', true);
+                return;
+            }
+
+            try {
+                const res = await fetch('/signin', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await res.json();
+
+                if (data.status === "ok") {
+                    showTemporaryMessage('Signed in successfully', false);
+                } else {
+                    showTemporaryMessage(data.message || 'Sign in failed', true);
+                }
+            } catch (err) {
+                showTemporaryMessage('An error occurred', true);
+            }
+        }
+
+        function showTemporaryMessage(text, isError){
+            const msg = document.getElementById('msg');
+            msg.textContent = text;
+            msg.style.display = 'block';
+            if(isError){
+                msg.style.background = 'rgba(220,38,38,0.08)';
+                msg.style.color = '#ef4444';
+            } else {
+                msg.style.background = 'rgba(16,185,129,0.12)';
+                msg.style.color = 'var(--success)';
+            }
+            setTimeout(()=>{ msg.style.display='none'; }, 2500);
+        }
+    </script>
+</body>
+</html>
